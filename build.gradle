@@ -20,6 +20,7 @@ apply from: scriptsUrl + '/release-fat.gradle'
 apply from: scriptsUrl + '/signing.gradle'
 
 repositories {
+    mavenLocal()
     mavenCentral { url = "https://repo1.maven.org/maven2" }
     maven { url = 'https://jitpack.io' }
 }
@@ -34,9 +35,14 @@ ext['spring-boot.version'] = "${springBootVersion}"
 dependencies {
     // ALL new dependencies should be included in shadowJar plugin!
     // transitive dependencies may be required as well. could be checked in runtime only!
-    implementation 'com.github.reportportal:commons-dao:5.15.1'
-    implementation 'com.github.reportportal:plugin-api:5.15.0'
-    annotationProcessor 'com.github.reportportal:plugin-api:5.15.0'
+    implementation 'com.epam.reportportal:commons-dao:5.15.1-custom-SNAPSHOT'
+    implementation 'com.epam.reportportal:commons:5.15.1-custom-SNAPSHOT'
+    implementation('com.github.reportportal:plugin-api:5.15.0') {
+        exclude group: 'com.github.reportportal', module: 'commons'
+    }
+    annotationProcessor('com.github.reportportal:plugin-api:5.15.0') {
+        exclude group: 'com.github.reportportal', module: 'commons'
+    }
 
 
     implementation("org.apache.httpcomponents.client5:httpclient5:5.4.2") // supports gzip encoding

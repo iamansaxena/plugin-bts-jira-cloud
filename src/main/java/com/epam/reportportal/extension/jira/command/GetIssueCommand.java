@@ -38,6 +38,16 @@ import java.util.Optional;
  */
 public class GetIssueCommand implements CommonPluginCommand<Ticket> {
 
+  private static final List<String> GET_ISSUE_FIELDS = List.of(
+      "summary",
+      "status",
+      "reporter",
+      "assignee",
+      "created",
+      "fixVersions",
+      "customfield_22858"
+  );
+
   private final String TICKET_ID = "ticketId";
   private final String PROJECT_ID = "projectId";
 
@@ -83,7 +93,8 @@ public class GetIssueCommand implements CommonPluginCommand<Ticket> {
     var client = cloudJiraClientProvider.getApiClient(details);
     IssueBean issueBean;
     try {
-      issueBean = client.issuesApi().getIssue(ticketId, List.of("summary", "status"), false, null, null, false, false);
+      issueBean = client.issuesApi().getIssue(ticketId, GET_ISSUE_FIELDS, false, null, null, false,
+          false);
     } catch (Exception e) {
       throw new ReportPortalException(ErrorType.BAD_REQUEST_ERROR);
     }
